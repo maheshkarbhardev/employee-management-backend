@@ -1,0 +1,19 @@
+//Table structure
+
+CREATE TABLE employee (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    firstName VARCHAR(100) NOT NULL,
+    lastName VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    mobile VARCHAR(20) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    age INT NOT NULL,
+    gender ENUM('Male', 'Female') NOT NULL,
+    department ENUM('Manager', 'Developer', 'Tester', 'HR', 'Sales') NOT NULL,
+    interests SET('Sports', 'Coding', 'Reading') NOT NULL,
+    birthDate DATE NOT NULL,
+    skills TEXT NOT NULL,  -- store multi-select (comma-separated values from React-Select)
+    photo VARCHAR(255),  -- store uploaded photo filename or path
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
